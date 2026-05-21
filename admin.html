@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Чип-тюнинг</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Шапка админки -->
+        <header class="admin-header">
+            <div class="container">
+                <h1><i class="fas fa-tachometer-alt"></i> Админ-панель CHIPTUNING.PRO</h1>
+                <p>Управление заявками и статистика | SQL Server + Python/Flask</p>
+                <div style="margin-top: 20px;">
+                    <a href="index.html" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i> На сайт на сайт
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="container">
+            <!-- Статистика -->
+            <section class="admin-stats" id="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-orders">0</div>
+                    <div class="stat-label">Всего заявок</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="new-orders">0</div>
+                    <div class="stat-label">Новых заявок</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-clients">0</div>
+                    <div class="stat-label">Клиентов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-revenue">0</div>
+                    <div class="stat-label">Общий доход</div>
+                </div>
+            </section>
+
+            <!-- Популярные услуги -->
+            <section style="margin-bottom: 40px;">
+                <h2 style="margin-bottom: 20px;"><i class="fas fa-chart-line"></i> Популярные услуги</h2>
+                <div id="popular-services" class="services-grid">
+                    <!-- Загружается через JS -->
+                </div>
+            </section>
+
+            <!-- Фильтры -->
+            <section style="margin-bottom: 20px;">
+                <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                    <h2 style="margin: 0;"><i class="fas fa-list"></i> Все заявки</h2>
+                    <select id="status-filter" onchange="filterOrders()" style="padding: 10px; border-radius: 5px;">
+                        <option value="all">Все статусы</option>
+                        <option value="new">Новые</option>
+                        <option value="in_progress">В работе</option>
+                        <option value="completed">Выполненные</option>
+                    </select>
+                    
+                </div>
+            </section>
+
+            <!-- Таблица заявок -->
+            <section class="orders-table">
+                <div style="overflow-x: auto;">
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Дата</th>
+                                <th>Клиент</th>
+                                <th>Телефон</th>
+                                <th>Автомобиль</th>
+                                <th>Услуга</th>
+                                <th>Стоимость</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-body">
+                            <tr>
+                                <td colspan="9" style="text-align: center; padding: 40px;">
+                                    <div class="loading">
+                                        <i class="fas fa-spinner fa-spin"></i> Загрузка данных...
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Информация о подключении -->
+            <section style="margin-top: 40px; background: #f1f5f9; padding: 20px; border-radius: 10px;">
+                <h3><i class="fas fa-database"></i> Информация о подключении</h3>
+                <div style="font-family: monospace; font-size: 14px; margin-top: 10px;">
+                    <p>SQL Server: <strong id="db-status">Проверка...</strong></p>
+                    <p>API: <strong id="api-status">Проверка...</strong></p>
+                    <p>Последнее обновление: <strong id="last-update">-</strong></p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Подвал админки -->
+        <footer style="margin-top: 50px; padding: 20px 0; text-align: center; color: #64748b;">
+            <div class="container">
+                <p>Курсовой проект "Система записи на чип-тюнинг"</p>
+                <p>Технологии: SQL Server | Python Flask | HTML/CSS/JavaScript</p>
+                <p id="current-time"></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для просмотра деталей -->
+    <div id="order-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Детали заявки</h2>
+            <div id="modal-content">
+                <!-- Загружается динамически -->
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO CHIP TUNING | Увеличение мощности</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Видео фон -->
+    <div class="video-background">
+        <video autoplay muted loop id="bg-video">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">CHIP<span>TUNING</span>.PRO</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="#services" class="nav-link"><i class="fas fa-cogs"></i> Услуги</a></li>
+                <li><a href="#order" class="nav-link"><i class="fas fa-calendar-check"></i> Запись</a></li>
+                <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> О нас</a></li>
+                <li><a href="admin.html" class="nav-link admin-btn"><i class="fas fa-lock"></i> Админ</a></li>
+            </ul>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1 class="hero-title">УВЕЛИЧЬ МОЩНОСТЬ СВОЕГО АВТО <span>ДО 40%</span></h1>
+            <p class="hero-subtitle">Профессиональный чип-тюнинг с гарантией результата</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">обслуженных авто</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">довольных клиентов</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">поддержка</div>
+                </div>
+            </div>
+            <a href="#order" class="btn btn-primary btn-large">
+                <i class="fas fa-bolt"></i> ЗАПИСАТЬСЯ НА ТЮНИНГ
+            </a>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">НАШИ УСЛУГИ</h2>
+            <p class="section-subtitle">Выберите подходящий вариант тюнинга для вашего автомобиля</p>
+            
+            <div class="services-grid" id="services-container">
+                <!-- Услуги загружаются через JavaScript -->
+                <div class="loading">Загрузка услуг...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма записи -->
+    <section id="order" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">ЗАПИСЬ НА ЧИП-ТЮНИНГ</h2>
+            <p class="section-subtitle">Заполните форму и мы свяжемся с вами в течение 15 минут</p>
+            
+            <div class="form-container">
+                <form id="order-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="full-name"><i class="fas fa-user"></i> ФИО *</label>
+                            <input type="text" id="full-name" name="full_name" required 
+                                   placeholder="Иванов Иван Иванович">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone"><i class="fas fa-phone"></i> Телефон *</label>
+                            <input type="tel" id="phone" name="phone" required 
+                                   placeholder="+7 (999) 123-45-67">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="brand"><i class="fas fa-car"></i> Марка авто *</label>
+                            <input type="text" id="brand" name="brand" required 
+                                   placeholder="Audi, BMW, Mercedes...">
+                        </div>
+                        <div class="form-group">
+                            <label for="model"><i class="fas fa-car-side"></i> Модель *</label>
+                            <input type="text" id="model" name="model" required 
+                                   placeholder="A4, X5, C-Class...">
+                        </div>
+                        <div class="form-group">
+                            <label for="year"><i class="fas fa-calendar"></i> Год выпуска</label>
+                            <input type="number" id="year" name="year" 
+                                   min="1990" max="2025" placeholder="2020">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service"><i class="fas fa-wrench"></i> Выберите услугу *</label>
+                        <select id="service" name="service_id" required>
+                            <option value="">-- Выберите услугу --</option>
+                            <!-- Опции загружаются через JS -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes"><i class="fas fa-comment"></i> Дополнительные пожелания</label>
+                        <textarea id="notes" name="notes" rows="3" 
+                                  placeholder="Особенности автомобиля, пожелания по настройке..."></textarea>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-paper-plane"></i> ОТПРАВИТЬ ЗАЯВКУ
+                        </button>
+                        <p class="form-note">
+                            <i class="fas fa-shield-alt"></i> Ваши данные защищены и не передаются третьим лицам
+                        </p>
+                    </div>
+                </form>
+                
+                <!-- Сообщение об успехе -->
+                <div id="success-message" class="success-message" style="display: none;">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>ЗАЯВКА ПРИНЯТА!</h3>
+                    <div id="order-details"></div>
+                    <button onclick="resetForm()" class="btn btn-secondary">
+                        <i class="fas fa-plus"></i> Оставить еще заявку
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">КАК РАБОТАЕТ ЧИП-ТЮНИНГ</h2>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Диагностика</h3>
+                        <p>Полная компьютерная диагностика автомобиля</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Чтение данных</h3>
+                        <p>Считывание оригинальной прошивки ЭБУ</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Настройка</h3>
+                        <p>Оптимизация параметров для увеличения мощности</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Прошивка</h3>
+                        <p>Загрузка новой прошивки в блок управления</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Тестирование</h3>
+                        <p>Контрольная проверка и тест-драйв</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts">
+    <h2 style="color: white; font-weight: 700; font-size: 30px; text-align: center;"> Наш адрес</h2>
+    
+        <!-- Просто вставьте этот iframe со своими координатами -->
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.372949944712!2d37.6173!3d55.7558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTXCsDQ1JzIwLjkiTiAzN8KwMzcnMDIuMyJF!5e0!3m2!1sru!2sru!4v1620000000000!5m2!1sru!2sru"
+            width="100%" 
+            height="400" 
+            style="border:0; border-radius:10px;" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+        
+        <p style="color: white; font-weight: 700; text-align: center;"><strong>Адрес:</strong> ул. Ленина 35, Черкесск</p>
+        <p style="color: white; font-weight: 700; text-align: center;"><strong>Телефон:</strong> +7 (938) 029-09-00</p>
+    </section>
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CHIPTUNING.PRO</h3>
+                    <p>Профессиональный чип-тюнинг с 2015 года. Более 500 довольных клиентов.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> г. Черкесск, ул. Ленина, 35</p>
+                    <p><i class="fas fa-phone"></i> +7 (938) 029-09-00</p>
+                    <p><i class="fas fa-envelope"></i> ibraChipPro@gmail.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Часы работы</h3>
+                    <p>Пн-Пт: 9:00 - 21:00</p>
+                    <p>Сб-Вс: 10:00 - 18:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 PRO CHIP TUNING. Все права защищены.</p>
+                
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
